@@ -1,0 +1,470 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PhishGuard - Cyber Security Project</title>
+
+    <!-- CSS Connection -->
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+<div class="app-shell">
+
+    <!-- HEADER -->
+    <header class="topbar">
+        <div class="brand">
+            <div class="brand-icon">🛡</div>
+
+            <div>
+                <h1>PhishGuard <span>v1.2</span></h1>
+                <p>3rd Sem Cyber Security Project</p>
+            </div>
+        </div>
+
+        <div class="engine">
+            <span class="dot"></span>
+            Offline Engine
+        </div>
+    </header>
+
+    <!-- COURSE INFORMATION -->
+    <div class="coursebar">
+        <span>CS304: Information Security Lab</span>
+        <span>Continuous 4-Module Flow</span>
+    </div>
+
+    <!-- MODULE NAVIGATION -->
+    <nav class="module-nav">
+        <button class="active" data-target="scanner">
+            1. Scanner
+        </button>
+
+        <button data-target="score">
+            2. Threat Breakdown
+        </button>
+
+        <button data-target="anatomy">
+            3. Scam Anatomy
+        </button>
+
+        <button data-target="quiz">
+            4. Security Quiz
+        </button>
+    </nav>
+
+    <div class="progress-track">
+        <div class="progress-fill"></div>
+    </div>
+
+    <main>
+
+        <!-- SECTION 1: THREAT SCANNER -->
+        <section id="scanner" class="section">
+
+            <div class="section-heading">
+                <h2>
+                    <span class="number green">1</span>
+                    THREAT SCANNER
+                </h2>
+
+                <span>Rule-based Detection</span>
+            </div>
+
+            <div class="panel">
+
+                <div class="input-heading">
+                    <label for="messageInput">
+                        Paste Suspicious Message or URL:
+                    </label>
+
+                    <span id="charCount">0 chars</span>
+                </div>
+
+                <div class="textarea-wrap">
+                    <textarea
+                        id="messageInput"
+                        placeholder="Paste suspicious message or URL here..."
+                    ></textarea>
+
+                    <button id="clearBtn">Clear</button>
+                </div>
+
+                <p class="sample-title">Quick Demo Samples:</p>
+
+                <div class="samples">
+
+                    <button class="sample danger"
+                        data-sample="URGENT! Your bank account will be suspended. Verify your OTP now: http://secure-bank-login.xyz">
+                        🚨 Bank Scam SMS
+                    </button>
+
+                    <button class="sample warning"
+                        data-sample="Your package delivery failed. Pay a redelivery fee now: http://parcel-track-payment.top">
+                        📦 Fake Package Delivery
+                    </button>
+
+                    <button class="sample safe"
+                        data-sample="Visit https://www.wikipedia.org to read articles and learn more.">
+                        ✅ Legitimate Link
+                    </button>
+
+                </div>
+
+                <button id="scanBtn" class="scan-btn">
+                    ⌗ Run Heuristic Security Scan
+                </button>
+
+            </div>
+
+        </section>
+
+
+        <!-- SECTION 2: THREAT SCORE -->
+        <section id="score" class="section">
+
+            <div class="section-heading">
+                <h2>
+                    <span class="number cyan">2</span>
+                    THREAT SCORE &amp; BREAKDOWN
+                </h2>
+
+                <span>Algorithmic Output</span>
+            </div>
+
+            <div class="panel result-panel">
+
+                <div class="result-top">
+
+                    <!-- THREAT GAUGE -->
+                    <div class="gauge" id="gauge">
+                        <div class="gauge-inner">
+                            <strong id="scoreValue">0</strong>
+                            <small>/ 100</small>
+                        </div>
+                    </div>
+
+                    <div class="result-copy">
+
+                        <span id="statusBadge"
+                            class="status-badge safe-badge">
+                            SAFE / LOW THREAT
+                        </span>
+
+                        <h3 id="resultTitle">
+                            Ready to scan
+                        </h3>
+
+                        <p id="resultDescription">
+                            Paste a message or URL above and run a scan.
+                        </p>
+
+                    </div>
+                </div>
+
+                <div class="rule-heading">
+                    ALGORITHMIC HEURISTICS CHECKED:
+                </div>
+
+                <div id="checksList" class="checks-list">
+
+                    <div class="check-card">
+                        <div>
+                            <strong>🔗 Domain &amp; Homoglyph Spoofing</strong>
+                            <p>Checks suspicious domain patterns.</p>
+                        </div>
+
+                        <b>WAITING</b>
+                    </div>
+
+                    <div class="check-card">
+                        <div>
+                            <strong>⚠️ Weaponized Urgency Keywords</strong>
+                            <p>Checks urgency and panic phrases.</p>
+                        </div>
+
+                        <b>WAITING</b>
+                    </div>
+
+                    <div class="check-card">
+                        <div>
+                            <strong>🔑 Credential / Financial Solicitation</strong>
+                            <p>Checks sensitive credential requests.</p>
+                        </div>
+
+                        <b>WAITING</b>
+                    </div>
+
+                </div>
+
+                <!-- RECOMMENDATION -->
+                <div class="recommendation">
+
+                    <span>🛡</span>
+
+                    <div>
+                        <strong>Recommended Student Action:</strong>
+
+                        <p id="recommendationText">
+                            Never open in-message links.
+                            Manually navigate to the official app or service portal.
+                        </p>
+                    </div>
+
+                </div>
+
+            </div>
+        </section>
+
+
+        <!-- SECTION 3: SCAM ANATOMY -->
+        <section id="anatomy" class="section">
+
+            <div class="section-heading">
+                <h2>
+                    <span class="number amber">3</span>
+                    SCAM ANATOMY &amp; RED FLAGS
+                </h2>
+
+                <span>Awareness Hub</span>
+            </div>
+
+            <div class="panel anatomy-panel">
+
+                <div class="anatomy-title">
+                    <strong>
+                        ▣ Dissecting a Real Phishing SMS
+                    </strong>
+
+                    <span class="tag">Anatomy</span>
+                </div>
+
+                <!-- EXAMPLE SMS -->
+                <div class="sms-example">
+
+                    <div class="sms-meta">
+                        <span>+1 (833) 240-9118 • SMS</span>
+
+                        <b>[Flag 1: Spoofed VoIP]</b>
+                    </div>
+
+                    <p>
+                        "CHASE BANK:
+
+                        <mark class="red-mark">
+                            [2] Immediate suspension
+                        </mark>
+
+                        on your card due to unverified charge.
+
+                        Confirm identity now:
+
+                        <mark class="yellow-mark">
+                            http://chase-safe-portal.cc/id
+                        </mark>"
+                    </p>
+
+                </div>
+
+                <!-- RED FLAGS -->
+                <div class="redflag">
+
+                    <strong>
+                        🚩 1. Artificial Scarcity &amp; Panic
+                    </strong>
+
+                    <p>
+                        Scammers create 12h–24h timers to disable
+                        logical thinking and force hasty clicks.
+                    </p>
+
+                </div>
+
+                <div class="redflag">
+
+                    <strong>
+                        🚩 2. Lookalike Subdomain Traps
+                    </strong>
+
+                    <p>
+                        "chase-safe-portal.cc" is NOT chase.com.
+                        Inspect the actual root domain before the last dot.
+                    </p>
+
+                </div>
+
+                <div class="redflag">
+
+                    <strong>
+                        🚩 3. Unsolicited Credential Requests
+                    </strong>
+
+                    <p>
+                        Real financial institutions will never send
+                        SMS direct links asking for OTPs or PINs.
+                    </p>
+
+                </div>
+
+            </div>
+
+
+            <!-- GOLDEN SAFETY RULES -->
+            <div class="panel safety-panel">
+
+                <h3>
+                    ✓ 3 Golden Safety Rules (Self-Defense)
+                </h3>
+
+                <p>
+                    <b>✓ Never tap embedded SMS links:</b>
+                    Open your browser and type the URL manually.
+                </p>
+
+                <p>
+                    <b>✓ Check the full domain:</b>
+                    Ensure it ends with the official domain you expect.
+                </p>
+
+                <p>
+                    <b>✓ When stressed, pause:</b>
+                    Scammers thrive on haste. Call customer service directly.
+                </p>
+
+            </div>
+
+        </section>
+
+
+        <!-- SECTION 4: SECURITY QUIZ -->
+        <section id="quiz" class="section">
+
+            <div class="section-heading">
+
+                <h2>
+                    <span class="number purple">4</span>
+                    SECURITY QUIZ &amp; RADAR
+                </h2>
+
+                <span>
+                    Score: <b id="quizScore">0 / 2</b>
+                </span>
+
+            </div>
+
+            <div class="panel quiz-panel">
+
+                <div class="quiz-top">
+
+                    <b id="scenarioNumber">
+                        SCENARIO 1 OF 2
+                    </b>
+
+                    <span class="tag purple-tag">
+                        Quick Test
+                    </span>
+
+                </div>
+
+                <!-- QUIZ QUESTION -->
+                <div id="scenarioText" class="scenario">
+
+                    From: service-billing@netflx-support.cc
+
+                    <br><br>
+
+                    "Your streaming payment was declined.
+                    Update card within 24h to avoid account suspension:
+
+                    http://netflix-billing-renew.cc"
+
+                </div>
+
+                <h3>
+                    Is this scenario Legitimate or Phishing?
+                </h3>
+
+                <div class="quiz-actions">
+
+                    <button class="answer phishing"
+                        data-answer="phishing">
+
+                        ⚠️ 🚨 Phishing Scam
+
+                    </button>
+
+                    <button class="answer legitimate"
+                        data-answer="legitimate">
+
+                        ✓ ✅ Legitimate
+
+                    </button>
+
+                </div>
+
+                <p id="quizFeedback" class="quiz-feedback"></p>
+
+                <button id="nextQuestion" class="next-btn" hidden>
+                    Next Scenario →
+                </button>
+
+            </div>
+
+        </section>
+
+    </main>
+
+    <!-- FOOTER -->
+    <footer>
+        PhishGuard • Student Cybersecurity Awareness Project
+    </footer>
+
+</div>
+
+
+<!-- MOBILE BOTTOM NAVIGATION -->
+<div class="bottom-nav">
+
+    <button class="bottom-link selected"
+        data-target="scanner">
+
+        <span>⌗</span>
+        Scan
+
+    </button>
+
+    <button class="bottom-link"
+        data-target="score">
+
+        <span>▥</span>
+        Score
+
+    </button>
+
+    <button class="bottom-link"
+        data-target="anatomy">
+
+        <span>▤</span>
+        Anatomy
+
+    </button>
+
+    <button class="bottom-link"
+        data-target="quiz">
+
+        <span>♙</span>
+        Quiz
+
+    </button>
+
+</div>
+
+
+<!-- JAVASCRIPT CONNECTION -->
+<script src="script.js"></script>
+
+</body>
+</html>
